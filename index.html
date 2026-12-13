@@ -1,61 +1,1032 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nigeria Federal Credit Union — NFCU</title><meta name="description" content="Nigeria Federal Credit Union - Save, Borrow, Transfer, Pay Bills. ₦1,000 bonus on opening."><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}body{margin:0;background:#f4f7f4;color:#0a1a0f}button{cursor:pointer}.top{position:sticky;top:0;z-index:20;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;box-shadow:0 2px 20px rgba(0,0,0,.06)}.logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:700;font-size:19px;cursor:pointer}.logo b{width:38px;height:38px;background:linear-gradient(135deg,#008751,#00b46a);color:#fff;display:grid;place-items:center;border-radius:11px;font-size:18px}.logo span{color:#008751}.btn{border:none;padding:12px 16px;border-radius:12px;font-weight:700}.btn-g{background:linear-gradient(135deg,#008751,#00a35c);color:#fff;box-shadow:0 8px 20px rgba(0,135,81,.3)}.btn-gold{background:linear-gradient(135deg,#f5b301,#ffcc00);color:#111}.btn-w{width:100%}.btn-o{background:#fff;border:1px solid #ddd;color:#111}.wrap{max-width:1120px;margin:0 auto;padding:18px 14px 60px}.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center}.pill{display:inline-block;background:#e6f6ee;color:#008751;padding:7px 11px;border-radius:99px;font-size:12px;font-weight:800}.auth{display:none;max-width:440px;margin:24px auto;background:#fff;border-radius:22px;padding:22px;box-shadow:0 10px 40px rgba(0,0,0,.08)}.auth.on{display:block}.field{width:100%;padding:13px;border-radius:12px;border:1px solid #ddd;background:#fbfbfb;margin:6px 0;outline:none}.field:focus{border-color:#008751}.dash{display:none}.dash.on{display:block}.balCard{border-radius:26px;padding:22px;color:#fff;background:linear-gradient(135deg,#002d1a 0%,#008751 45%,#00b46a 70%,#f5b301 130%);position:relative;overflow:hidden;box-shadow:0 20px 50px rgba(0,135,81,.35)}.balCard:after{content:"🇳🇬";position:absolute;right:16px;top:10px;font-size:42px;opacity:.9}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.box{background:#fff;border-radius:18px;padding:14px;box-shadow:0 2px 14px rgba(0,0,0,.04)}.chip{display:inline-block;padding:5px 9px;border-radius:99px;font-size:11px;font-weight:800}.green{background:#e6f6ee;color:#008751}.gold{background:#fff3c4;color:#7a5b00}.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:50}.modal.on{display:flex}.sheet{background:#fff;border-radius:22px 22px 0 0;padding:20px;width:100%;max-width:520px;max-height:92vh;overflow:auto}.tx{display:flex;justify-content:space-between;gap:8px;padding:11px 0;border-bottom:1px solid #eee}.ncard{border-radius:22px;padding:18px;color:#fff;background:linear-gradient(135deg,#001a0f,#008751 60%,#00c853);min-height:170px}.ncard.lock{filter:grayscale(1);opacity:.7}.num{font-size:20px;letter-spacing:2px;font-family:'Space Grotesk';margin:14px 0}.row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.pillBtn{padding:10px 12px;border-radius:12px;border:1px solid #e5e5e5;background:#fff;font-weight:700}.pillBtn.on{background:#008751;color:#fff;border-color:#008751}@media(max-width:820px){.hero{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}}</style></head><body>
-<div class="top"><div class="logo" onclick="showHome()"><b>₦</b><span>Nigeria Federal<br><small style="font-size:10px;letter-spacing:2px;color:#888">CREDIT UNION • NFCU</small></span></div><div style="display:flex;gap:8px"><button class="btn btn-o" onclick="showAuth('login')">Login</button><button class="btn btn-g" onclick="showAuth('signup')">Open Account →</button></div></div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nigeria Federal Credit Union — NFCU</title>
+<meta name="description" content="Nigeria Federal Credit Union - Save, Borrow, Transfer, Pay Bills. ₦1,000 bonus on opening.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #008751;
+    --green-deep: #005c38;
+    --green-mid: #00a35c;
+    --green-bright: #00c853;
+    --gold: #f5b301;
+    --gold-soft: #ffcc00;
+    --ink: #0a1a0f;
+    --muted: #5a6b5f;
+    --surface: rgba(255,255,255,0.82);
+    --radius: 20px;
+    --shadow: 0 12px 40px rgba(0, 80, 45, 0.12);
+    --shadow-lg: 0 24px 60px rgba(0, 80, 45, 0.18);
+  }
 
-<div class="wrap" id="home"><div class="hero"><div><span class="pill">● CBN INSURED • NDIC • LAGOS • ABUJA • PH • KANO</span><h1 style="font-family:'Space Grotesk';font-size:clamp(34px,6vw,52px);line-height:1;margin:10px 0">Bank Like a <span style="color:#008751">Nigerian.</span><br>Grow Like an <span style="color:#f5b301">American.</span></h1><p style="color:#555;line-height:1.6">Nigeria Federal Credit Union — Save in Naira, borrow low-interest, transfer to any Nigerian bank in seconds, pay NEPA, DSTV, airtime. <b>Get ₦1,000 FREE bonus</b> when you open your account today.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-g" onclick="showAuth('signup')">Open Free Account — Get ₦1,000 →</button><button class="btn btn-o" onclick="showAuth('login')">Login to Dashboard</button></div><div style="display:flex;gap:12px;margin-top:14px;flex-wrap:wrap;font-size:13px"><span>✓ ₦1,000 Bonus</span><span>✓ 0₦ Monthly Fee</span><span>✓ 8% Savings Interest</span><span>✓ Loans from 2.5%</span></div></div><div><div class="ncard"><div style="display:flex;justify-content:space-between"><b>NFCU • DEBIT</b><span style="background:#fff;color:#000;padding:4px 8px;border-radius:99px;font-size:11px">VERVE • ₦</span></div><div style="width:46px;height:32px;background:linear-gradient(#ffe27a,#f5b301);border-radius:6px;margin-top:12px"></div><div class="num">5061 •••• •••• 2026</div><div class="row"><span>YOUR NAME</span><span>12/29</span><span>•••</span></div><div style="font-size:12px;margin-top:10px">Works: ATM • POS • Online • Transfer • USSD *347#</div></div><div class="box" style="margin-top:12px;display:flex;justify-content:space-between"><div><b>Today's Rate</b><div style="font-size:13px;color:#666">1 USD = ₦1,485 • 1 GBP = ₦1,905</div></div><span style="font-size:26px">🇳🇬</span></div></div></div>
-<div class="grid4"><div class="box"><b>💰 Savings 8%</b><p style="color:#666;font-size:13px">Earn daily interest on every Naira you save.</p></div><div class="box"><b>🏦 Loans 2.5%</b><p style="color:#666;font-size:13px">Salary, business & emergency loans in 10 mins.</p></div><div class="box"><b>⚡ Instant Transfer</b><p style="color:#666;font-size:13px">To GTB, Access, FirstBank, OPay, PalmPay.</p></div><div class="box"><b>📱 Bills & Airtime</b><p style="color:#666;font-size:13px">NEPA, DSTV, GOTV, MTN, Glo, Airtel, 9mobile.</p></div></div>
-<p style="text-align:center;color:#888;font-size:12px">RC 1928471 • 14 Marina Road, Lagos • Abuja: Central Business District • Support: support@nigeriafcu.ng • 0700-NFCU-NG (0700-6328-64) • NDIC Insured up to ₦5,000,000</p></div>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
-<div class="auth" id="authBox"><h2 id="authTitle" style="text-align:center;margin:0">Open NFCU Account</h2><p style="text-align:center;color:#008751;font-weight:800;font-size:13px">🎉 Get ₦1,000 FREE bonus instantly</p><input class="field" id="auName" placeholder="Full Name (as on BVN)"><input class="field" id="auEmail" placeholder="Email"><input class="field" id="auPhone" placeholder="Phone e.g. 0803..."><input class="field" id="auState" placeholder="State e.g. Lagos, Edo, Abuja"><input class="field" id="auPass" type="password" placeholder="Create Password (6+ chars)"><button class="btn btn-g btn-w" onclick="doAuth()">Continue → Get ₦1,000 Bonus</button><p id="authMsg" style="color:#e11;font-size:13px;text-align:center;min-height:18px"></p><p style="text-align:center;font-size:13px"><span id="authSwitchText">Already have account?</span> <a href="#" onclick="toggleAuth(event)" style="color:#008751;font-weight:700">Login</a></p><button class="btn btn-o btn-w" onclick="showHome()">← Back</button></div>
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse 120% 80% at 10% -20%, rgba(0, 200, 83, 0.18), transparent 50%),
+      radial-gradient(ellipse 100% 60% at 90% 10%, rgba(245, 179, 1, 0.15), transparent 45%),
+      radial-gradient(ellipse 80% 50% at 50% 100%, rgba(0, 135, 81, 0.1), transparent 40%),
+      linear-gradient(165deg, #f0faf4 0%, #e8f5ee 35%, #f7f9f6 70%, #eef6f1 100%);
+    min-height: 100vh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
 
-<div class="auth" id="adminBox"><h2 style="text-align:center">🔐 NFCU Admin</h2><input class="field" id="adEmail" value="admin@nigeriafcu.ng"><input class="field" id="adPass" type="password" value="admin123"><button class="btn btn-g btn-w" onclick="doAdmin()">Login Admin →</button><p id="adMsg" style="color:#e11;text-align:center"></p><button class="btn btn-o btn-w" onclick="showHome()">← Back</button></div>
+  button { cursor: pointer; font-family: inherit; }
 
-<div class="wrap dash" id="adminDash"><h2>NFCU Admin 👑</h2><div style="display:flex;gap:8px"><button class="btn btn-o" onclick="renderAdmin()">Refresh</button><button class="btn btn-o" onclick="adminOut()">Logout</button></div><div class="box" style="margin-top:12px"><b>👥 All Members</b><div id="adminUsers"></div></div></div>
+  /* —— Top bar —— */
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(16px) saturate(1.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    border-bottom: 1px solid rgba(0, 135, 81, 0.08);
+    box-shadow: 0 4px 24px rgba(0, 60, 30, 0.06);
+  }
 
-<div class="wrap dash" id="dash"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><div><h2 style="margin:0">Welcome, <span id="dashName"></span> 👋</h2><p style="margin:0;color:#666;font-size:13px"><span id="dashEmail"></span> • Acct: <b id="acctNo"></b> • Lagos, Nigeria 🇳🇬</p></div><button class="btn btn-o" onclick="doLogout()">Logout</button></div>
-<!-- BALANCE CARD -->
-<div class="balCard" style="margin-top:14px"><small style="opacity:.9">TOTAL BALANCE • NFCU SAVINGS</small><h1 style="margin:6px 0;font-size:38px">₦<span id="bal">0.00</span></h1><div style="display:flex;gap:8px;flex-wrap:wrap;font-size:13px"><span style="background:rgba(255,255,255,.2);padding:5px 9px;border-radius:99px">🎁 Bonus: ₦1,000 credited</span><span style="background:rgba(255,255,255,.2);padding:5px 9px;border-radius:99px">Savings: ₦<span id="savBal">0.00</span> • 8%</span><span style="background:rgba(255,255,255,.2);padding:5px 9px;border-radius:99px">Loan Limit: ₦<span id="loanLimit">250,000</span></span></div></div>
-<!-- QUICK ACTIONS -->
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px"><button class="btn btn-g" onclick="openModal('transfer')">💸 Transfer</button><button class="btn btn-gold" onclick="openModal('airtime')">📱 Airtime</button><button class="btn btn-o" onclick="openModal('bills')">🧾 Pay Bills</button><button class="btn btn-o" onclick="openModal('savings')">💰 Save</button></div>
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px"><button class="btn btn-o" onclick="openModal('loan')">🏦 Get Loan</button><button class="btn btn-o" onclick="openModal('deposit')">➕ Deposit</button><button class="btn btn-o" onclick="openCard()">💳 My Card</button><button class="btn btn-o" onclick="downloadStmt()">📄 Statement</button></div>
-<!-- CARD + TRANSACTIONS -->
-<div style="display:grid;grid-template-columns:1.1fr .9fr;gap:12px;margin-top:14px"><div><div class="ncard" id="vcard"><div style="display:flex;justify-content:space-between"><b>NFCU • VERVE</b><span style="background:#fff;color:#000;padding:4px 8px;border-radius:99px;font-size:11px">DEBIT • ₦</span></div><div style="width:46px;height:32px;background:linear-gradient(#ffe27a,#f5b301);border-radius:6px;margin-top:12px"></div><div class="num" id="cardNum">5061 •••• •••• ••••</div><div class="row"><span>HOLDER <b id="cardHolder">—</b></span><span>EXP <b id="cardExp">12/29</b></span><span>CVV <b id="cardCvv" onclick="toggleCvv()">••• 👁️</b></span></div><div style="font-size:12px;margin-top:8px" id="cardNote">Your NFCU Verve card is active</div></div><div class="box" style="margin-top:10px"><b>🎯 Savings Goal</b><div style="display:flex;justify-content:space-between;font-size:13px"><span id="goalName">Lagos Rent / Business</span><span>₦<span id="goalAmt">0</span> / ₦500,000</span></div><div style="height:10px;background:#eee;border-radius:99px;overflow:hidden;margin:8px 0"><div id="goalBar" style="height:100%;background:linear-gradient(90deg,#008751,#f5b301);width:0%"></div></div><button class="btn btn-g" onclick="openModal('savings')">+ Add to Goal</button></div></div><div class="box"><b>Recent Transactions</b><div id="txList"></div><p style="font-size:12px;color:#888">Support: support@nigeriafcu.ng • USSD *347# • 0700-6328-64</p></div></div>
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .logo b {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(145deg, #00c853 0%, #008751 45%, #005c38 100%);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    font-size: 20px;
+    box-shadow: 0 8px 20px rgba(0, 135, 81, 0.35), inset 0 1px 0 rgba(255,255,255,0.25);
+  }
+
+  .logo span { color: var(--green); line-height: 1.15; }
+  .logo small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2.2px;
+    color: #7a8a7e;
+    font-weight: 600;
+  }
+
+  .top-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* —— Buttons —— */
+  .btn {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.15s;
+  }
+  .btn:active { transform: scale(0.97); }
+
+  .btn-g {
+    background: linear-gradient(135deg, #00c853 0%, #008751 50%, #006b42 100%);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(0, 135, 81, 0.35), inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+  .btn-g:hover { filter: brightness(1.06); box-shadow: 0 10px 28px rgba(0, 135, 81, 0.42); }
+
+  .btn-gold {
+    background: linear-gradient(135deg, #ffe27a 0%, #f5b301 45%, #e0a000 100%);
+    color: #1a1200;
+    box-shadow: 0 8px 22px rgba(245, 179, 1, 0.35), inset 0 1px 0 rgba(255,255,255,0.4);
+  }
+
+  .btn-o {
+    background: rgba(255,255,255,0.9);
+    border: 1.5px solid rgba(0, 135, 81, 0.18);
+    color: var(--ink);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .btn-o:hover { border-color: var(--green); background: #fff; }
+
+  .btn-w { width: 100%; }
+
+  /* —— Layout —— */
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 16px 72px;
+  }
+
+  /* —— Hero —— */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 28px;
+    align-items: center;
+    margin-bottom: 28px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(90deg, rgba(0, 200, 83, 0.12), rgba(245, 179, 1, 0.12));
+    color: var(--green-deep);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1px solid rgba(0, 135, 81, 0.15);
+    letter-spacing: 0.02em;
+  }
+
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(32px, 5.5vw, 50px);
+    line-height: 1.08;
+    margin: 14px 0 12px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 .g { color: var(--green); }
+  .hero h1 .gold {
+    background: linear-gradient(90deg, #f5b301, #e0a000);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero p {
+    color: var(--muted);
+    line-height: 1.65;
+    font-size: 15.5px;
+    max-width: 520px;
+  }
+  .hero p b { color: var(--green-deep); }
+
+  .hero-cta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+  }
+
+  .hero-perks {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--green-deep);
+  }
+  .hero-perks span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255,255,255,0.7);
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(0,135,81,0.1);
+  }
+
+  /* —— Cards —— */
+  .ncard {
+    border-radius: 24px;
+    padding: 22px;
+    color: #fff;
+    background:
+      linear-gradient(145deg, #001a0f 0%, #003d24 25%, #008751 55%, #00a35c 78%, #00c853 100%);
+    min-height: 178px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,0.15);
+  }
+  .ncard::before {
+    content: "";
+    position: absolute;
+    top: -40%;
+    right: -20%;
+    width: 70%;
+    height: 120%;
+    background: radial-gradient(circle, rgba(245,179,1,0.25), transparent 65%);
+    pointer-events: none;
+  }
+  .ncard.lock { filter: grayscale(0.85); opacity: 0.72; }
+
+  .chip-gold {
+    width: 48px;
+    height: 34px;
+    background: linear-gradient(160deg, #ffe9a0, #f5b301 50%, #c99200);
+    border-radius: 8px;
+    margin-top: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.5);
+  }
+
+  .num {
+    font-size: 21px;
+    letter-spacing: 2.5px;
+    font-family: 'Space Grotesk', sans-serif;
+    margin: 16px 0 12px;
+    font-weight: 600;
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    opacity: 0.95;
+  }
+
+  .rate-box {
+    margin-top: 14px;
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    border-radius: 18px;
+    padding: 16px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255,255,255,0.8);
+  }
+  .rate-box b { font-size: 14px; }
+  .rate-box div { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  /* —— Feature grid —— */
+  .grid4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  .box {
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255,255,255,0.85);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(0, 80, 45, 0.14);
+  }
+  .box b { font-size: 15px; display: block; margin-bottom: 6px; }
+  .box p { color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+  .footer-note {
+    text-align: center;
+    color: #8a9a8e;
+    font-size: 12px;
+    margin-top: 32px;
+    line-height: 1.6;
+  }
+
+  /* —— Auth —— */
+  .auth {
+    display: none;
+    max-width: 440px;
+    margin: 28px auto;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(20px);
+    border-radius: 28px;
+    padding: 28px 24px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(255,255,255,0.9);
+  }
+  .auth.on { display: block; animation: fadeUp 0.35s ease; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .auth h2 {
+    text-align: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+  .auth .bonus {
+    text-align: center;
+    color: var(--green);
+    font-weight: 800;
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+
+  .field {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(0,0,0,0.08);
+    background: #f8faf8;
+    margin: 7px 0;
+    outline: none;
+    font-size: 15px;
+    font-family: inherit;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .field:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(0, 135, 81, 0.15);
+    background: #fff;
+  }
+
+  /* —— Dashboard —— */
+  .dash { display: none; }
+  .dash.on { display: block; animation: fadeUp 0.35s ease; }
+
+  .balCard {
+    border-radius: 28px;
+    padding: 26px 24px;
+    color: #fff;
+    background:
+      linear-gradient(135deg, #001a0f 0%, #003d24 18%, #008751 42%, #00a35c 62%, #00c853 82%, #f5b301 115%);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 24px 56px rgba(0, 135, 81, 0.32), inset 0 1px 0 rgba(255,255,255,0.18);
+    margin-top: 16px;
+  }
+  .balCard::after {
+    content: "🇳🇬";
+    position: absolute;
+    right: 18px;
+    top: 14px;
+    font-size: 44px;
+    opacity: 0.88;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+  }
+  .balCard::before {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.12), transparent 70%);
+    top: -60px;
+    left: -40px;
+  }
+  .balCard small { opacity: 0.9; font-weight: 600; letter-spacing: 0.04em; font-size: 12px; }
+  .balCard h1 {
+    margin: 8px 0 14px;
+    font-size: 40px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .bal-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .bal-chips span {
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .actions-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .dash-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .goal-bar {
+    height: 10px;
+    background: rgba(0,0,0,0.06);
+    border-radius: 99px;
+    overflow: hidden;
+    margin: 10px 0;
+  }
+  .goal-bar > div {
+    height: 100%;
+    background: linear-gradient(90deg, #008751, #00c853, #f5b301);
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+
+  .tx {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    font-size: 14px;
+  }
+  .tx:last-child { border-bottom: none; }
+  .tx small { color: var(--muted); font-size: 12px; }
+
+  /* —— Modal —— */
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 20, 12, 0.55);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 60;
+  }
+  .modal.on { display: flex; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .sheet {
+    background: #fff;
+    border-radius: 28px 28px 0 0;
+    padding: 24px 20px 32px;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow: auto;
+    box-shadow: 0 -12px 40px rgba(0,0,0,0.15);
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(40px); opacity: 0.8; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .sheet label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+    margin-top: 4px;
+  }
+
+  /* —— Toast —— */
+  #toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #0a1a0f, #1a2e22);
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 14px;
+    display: none;
+    z-index: 100;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+    max-width: 90vw;
+    text-align: center;
+  }
+
+  /* —— Responsive —— */
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; }
+    .grid4 { grid-template-columns: 1fr 1fr; }
+    .dash-grid { grid-template-columns: 1fr; }
+    .actions-row { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .top { padding: 12px 14px; }
+    .logo { font-size: 15px; }
+    .logo b { width: 36px; height: 36px; font-size: 16px; }
+    .balCard h1 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<div class="top">
+  <div class="logo" onclick="showHome()">
+    <b>₦</b>
+    <span>Nigeria Federal<br><small>CREDIT UNION • NFCU</small></span>
+  </div>
+  <div class="top-actions">
+    <button class="btn btn-o" onclick="showAuth('login')">Login</button>
+    <button class="btn btn-g" onclick="showAuth('signup')">Open Account →</button>
+  </div>
 </div>
 
-<!-- MODALS -->
-<div class="modal" id="modal"><div class="sheet"><div style="display:flex;justify-content:space-between"><h3 id="modalTitle" style="margin:0">Transfer</h3><button onclick="closeModal()" style="border:none;background:#eee;width:30px;height:30px;border-radius:50%">X</button></div><div id="modalBody" style="margin-top:12px"></div><p id="modalMsg" style="text-align:center;font-size:13px"></p></div></div>
-<div id="toast" style="position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:11px 16px;border-radius:20px;font-weight:700;display:none;z-index:99"></div>
+<!-- HOME -->
+<div class="wrap" id="home">
+  <div class="hero">
+    <div>
+      <span class="pill">● CBN INSURED • NDIC • LAGOS • ABUJA • PH • KANO</span>
+      <h1>Bank Like a <span class="g">Nigerian.</span><br>Grow Like an <span class="gold">American.</span></h1>
+      <p>Nigeria Federal Credit Union — Save in Naira, borrow low-interest, transfer to any Nigerian bank in seconds, pay NEPA, DSTV, airtime. <b>Get ₦1,000 FREE bonus</b> when you open your account today.</p>
+      <div class="hero-cta">
+        <button class="btn btn-g" onclick="showAuth('signup')">Open Free Account — Get ₦1,000 →</button>
+        <button class="btn btn-o" onclick="showAuth('login')">Login to Dashboard</button>
+      </div>
+      <div class="hero-perks">
+        <span>✓ ₦1,000 Bonus</span>
+        <span>✓ 0₦ Monthly Fee</span>
+        <span>✓ 8% Savings Interest</span>
+        <span>✓ Loans from 2.5%</span>
+      </div>
+    </div>
+    <div>
+      <div class="ncard">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <b>NFCU • DEBIT</b>
+          <span style="background:#fff;color:#111;padding:5px 10px;border-radius:99px;font-size:11px;font-weight:800">VERVE • ₦</span>
+        </div>
+        <div class="chip-gold"></div>
+        <div class="num">5061 •••• •••• 2026</div>
+        <div class="row">
+          <span>YOUR NAME</span>
+          <span>12/29</span>
+          <span>•••</span>
+        </div>
+        <div style="font-size:12px;margin-top:12px;opacity:0.9">Works: ATM • POS • Online • Transfer • USSD *347#</div>
+      </div>
+      <div class="rate-box">
+        <div>
+          <b>Today's Rate</b>
+          <div>1 USD = ₦1,485 • 1 GBP = ₦1,905</div>
+        </div>
+        <span style="font-size:28px">🇳🇬</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid4">
+    <div class="box">
+      <b>💰 Savings 8%</b>
+      <p>Earn daily interest on every Naira you save.</p>
+    </div>
+    <div class="box">
+      <b>🏦 Loans 2.5%</b>
+      <p>Salary, business & emergency loans in 10 mins.</p>
+    </div>
+    <div class="box">
+      <b>⚡ Instant Transfer</b>
+      <p>To GTB, Access, FirstBank, OPay, PalmPay.</p>
+    </div>
+    <div class="box">
+      <b>📱 Bills & Airtime</b>
+      <p>NEPA, DSTV, GOTV, MTN, Glo, Airtel, 9mobile.</p>
+    </div>
+  </div>
+
+  <p class="footer-note">
+    RC 1928471 • 14 Marina Road, Lagos • Abuja: Central Business District<br>
+    Support: support@nigeriafcu.ng • 0700-NFCU-NG (0700-6328-64) • NDIC Insured up to ₦5,000,000
+  </p>
+</div>
+
+<!-- AUTH -->
+<div class="auth" id="authBox">
+  <h2 id="authTitle">Open NFCU Account</h2>
+  <p class="bonus">🎉 Get ₦1,000 FREE bonus instantly</p>
+  <input class="field" id="auName" placeholder="Full Name (as on BVN)">
+  <input class="field" id="auEmail" placeholder="Email">
+  <input class="field" id="auPhone" placeholder="Phone e.g. 0803...">
+  <input class="field" id="auState" placeholder="State e.g. Lagos, Edo, Abuja">
+  <input class="field" id="auPass" type="password" placeholder="Create Password (6+ chars)">
+  <button class="btn btn-g btn-w" style="margin-top:10px" onclick="doAuth()">Continue → Get ₦1,000 Bonus</button>
+  <p id="authMsg" style="color:#e11;font-size:13px;text-align:center;min-height:20px;margin-top:10px"></p>
+  <p style="text-align:center;font-size:13px;margin-top:6px">
+    <span id="authSwitchText">Already have account?</span>
+    <a href="#" onclick="toggleAuth(event)" style="color:var(--green);font-weight:700">Login</a>
+  </p>
+  <button class="btn btn-o btn-w" style="margin-top:12px" onclick="showHome()">← Back</button>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div class="auth" id="adminBox">
+  <h2 style="text-align:center">🔐 NFCU Admin</h2>
+  <input class="field" id="adEmail" value="admin@nigeriafcu.ng">
+  <input class="field" id="adPass" type="password" value="admin123">
+  <button class="btn btn-g btn-w" style="margin-top:10px" onclick="doAdmin()">Login Admin →</button>
+  <p id="adMsg" style="color:#e11;text-align:center;min-height:20px;margin-top:8px"></p>
+  <button class="btn btn-o btn-w" style="margin-top:8px" onclick="showHome()">← Back</button>
+</div>
+
+<!-- ADMIN DASH -->
+<div class="wrap dash" id="adminDash">
+  <h2 style="font-family:'Space Grotesk',sans-serif;margin-bottom:12px">NFCU Admin 👑</h2>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn btn-o" onclick="renderAdmin()">Refresh</button>
+    <button class="btn btn-o" onclick="adminOut()">Logout</button>
+  </div>
+  <div class="box" style="margin-top:16px">
+    <b>👥 All Members</b>
+    <div id="adminUsers" style="margin-top:10px"></div>
+  </div>
+</div>
+
+<!-- USER DASHBOARD -->
+<div class="wrap dash" id="dash">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <div>
+      <h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:24px">
+        Welcome, <span id="dashName"></span> 👋
+      </h2>
+      <p style="margin:4px 0 0;color:var(--muted);font-size:13px">
+        <span id="dashEmail"></span> • Acct: <b id="acctNo"></b> • Lagos, Nigeria 🇳🇬
+      </p>
+    </div>
+    <button class="btn btn-o" onclick="doLogout()">Logout</button>
+  </div>
+
+  <!-- Balance -->
+  <div class="balCard">
+    <small>TOTAL BALANCE • NFCU SAVINGS</small>
+    <h1>₦<span id="bal">0.00</span></h1>
+    <div class="bal-chips">
+      <span>🎁 Bonus: ₦1,000 credited</span>
+      <span>Savings: ₦<span id="savBal">0.00</span> • 8%</span>
+      <span>Loan Limit: ₦<span id="loanLimit">250,000</span></span>
+    </div>
+  </div>
+
+  <!-- Quick actions -->
+  <div class="actions-row">
+    <button class="btn btn-g" onclick="openModal('transfer')">💸 Transfer</button>
+    <button class="btn btn-gold" onclick="openModal('airtime')">📱 Airtime</button>
+    <button class="btn btn-o" onclick="openModal('bills')">🧾 Pay Bills</button>
+    <button class="btn btn-o" onclick="openModal('savings')">💰 Save</button>
+  </div>
+  <div class="actions-row" style="margin-top:10px">
+    <button class="btn btn-o" onclick="openModal('loan')">🏦 Get Loan</button>
+    <button class="btn btn-o" onclick="openModal('deposit')">➕ Deposit</button>
+    <button class="btn btn-o" onclick="openCard()">💳 My Card</button>
+    <button class="btn btn-o" onclick="downloadStmt()">📄 Statement</button>
+  </div>
+
+  <!-- Card + transactions -->
+  <div class="dash-grid">
+    <div>
+      <div class="ncard" id="vcard">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <b>NFCU • VERVE</b>
+          <span style="background:#fff;color:#111;padding:5px 10px;border-radius:99px;font-size:11px;font-weight:800">DEBIT • ₦</span>
+        </div>
+        <div class="chip-gold"></div>
+        <div class="num" id="cardNum">5061 •••• •••• ••••</div>
+        <div class="row">
+          <span>HOLDER <b id="cardHolder">—</b></span>
+          <span>EXP <b id="cardExp">12/29</b></span>
+          <span>CVV <b id="cardCvv" onclick="toggleCvv()" style="cursor:pointer">••• 👁️</b></span>
+        </div>
+        <div style="font-size:12px;margin-top:10px;opacity:0.9" id="cardNote">Your NFCU Verve card is active</div>
+      </div>
+
+      <div class="box" style="margin-top:14px">
+        <b>🎯 Savings Goal</b>
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-top:8px;color:var(--muted)">
+          <span id="goalName">Lagos Rent / Business</span>
+          <span>₦<span id="goalAmt">0</span> / ₦500,000</span>
+        </div>
+        <div class="goal-bar"><div id="goalBar" style="width:0%"></div></div>
+        <button class="btn btn-g" style="margin-top:4px" onclick="openModal('savings')">+ Add to Goal</button>
+      </div>
+    </div>
+
+    <div class="box">
+      <b>Recent Transactions</b>
+      <div id="txList" style="margin-top:8px"></div>
+      <p style="font-size:12px;color:var(--muted);margin-top:12px">
+        Support: support@nigeriafcu.ng • USSD *347# • 0700-6328-64
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 id="modalTitle" style="margin:0;font-family:'Space Grotesk',sans-serif">Transfer</h3>
+      <button onclick="closeModal()" style="border:none;background:#f0f2f0;width:36px;height:36px;border-radius:50%;font-size:16px;font-weight:700">✕</button>
+    </div>
+    <div id="modalBody" style="margin-top:16px"></div>
+    <p id="modalMsg" style="text-align:center;font-size:13px;margin-top:8px"></p>
+  </div>
+</div>
+
+<div id="toast"></div>
+
 <script>
-var C={BONUS:1000,ADMIN_EMAIL:"admin@nigeriafcu.ng",ADMIN_PASS:"admin123"},cur=null,mode='signup',curModal='';
-function fmt(n){return Number(n||0).toLocaleString('en-NG',{minimumFractionDigits:2})}
-function toast(m){var t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(function(){t.style.display='none'},3500)}
-function GU(){try{return JSON.parse(localStorage.getItem('nfcu_u')||'[]')}catch(e){return[]}}function SU(u){localStorage.setItem('nfcu_u',JSON.stringify(u))}
-function hideAll(){document.getElementById('home').style.display='none';document.getElementById('authBox').classList.remove('on');document.getElementById('adminBox').classList.remove('on');document.getElementById('dash').classList.remove('on');document.getElementById('adminDash').classList.remove('on')}
-function showHome(){hideAll();document.getElementById('home').style.display='block'}
-function showAuth(m){mode=m;hideAll();var b=document.getElementById('authBox');b.classList.add('on');document.getElementById('authTitle').innerText=m=='signup'?'Open NFCU Account':'Welcome Back to NFCU';document.getElementById('authSwitchText').innerText=m=='signup'?'Already have account?':'New here?';document.getElementById('auName').style.display=m=='signup'?'block':'none';document.getElementById('auPhone').style.display=m=='signup'?'block':'none';document.getElementById('auState').style.display=m=='signup'?'block':'none'}
-function toggleAuth(e){e.preventDefault();showAuth(mode=='signup'?'login':'signup')}
-function isAdminRoute(){var s=location.search.toLowerCase()+location.hash.toLowerCase()+location.pathname.toLowerCase();return s.indexOf('admin')>-1}
-function doAdmin(){var e=document.getElementById('adEmail').value.trim().toLowerCase(),p=document.getElementById('adPass').value;if(e==C.ADMIN_EMAIL&&p==C.ADMIN_PASS){hideAll();document.getElementById('adminDash').classList.add('on');renderAdmin()}else{document.getElementById('adMsg').innerText='Wrong admin'}}
-function adminOut(){showHome()}
-function renderAdmin(){var u=GU();document.getElementById('adminUsers').innerHTML=u.map(function(x){return '<div class="tx"><div><b>'+x.name+'</b><br><small>'+x.email+' • '+x.acct+' • '+x.state+'</small></div><b>₦'+fmt(x.balance)+'</b></div>'}).join('')||'No members yet'}
-function doAuth(){var n=document.getElementById('auName').value.trim(),e=document.getElementById('auEmail').value.trim().toLowerCase(),ph=document.getElementById('auPhone').value.trim(),st=document.getElementById('auState').value.trim()||'Lagos',p=document.getElementById('auPass').value,msg=document.getElementById('authMsg');if(mode=='signup'){if(!n)return msg.innerText='Enter full name';if(!e||e.indexOf('@')<0)return msg.innerText='Enter valid email';if(!p||p.length<6)return msg.innerText='Password 6+ chars';var u=GU();if(u.find(function(x){return x.email==e}))return msg.innerText='Email exists. Login.';var acct='20'+Math.floor(10000000+Math.random()*89999999);var cardNum='5061 '+Math.floor(1000+Math.random()*8999)+' '+Math.floor(1000+Math.random()*8999)+' '+Math.floor(1000+Math.random()*8999);var nu={name:n,email:e,phone:ph,state:st,pass:p,acct:acct,balance:C.BONUS,savings:0,loan:0,card:{number:cardNum,exp:'12/29',cvv:String(Math.floor(100+Math.random()*899))},tx:[{label:'🎉 NFCU Welcome Bonus — Account Opening',amount:C.BONUS,date:new Date().toLocaleString()}],goal:0};u.push(nu);SU(u);localStorage.setItem('nfcu_cur',e);cur=nu;openDash();toast('🎉 Welcome! ₦1,000 bonus added')}else{if(!e||!p)return msg.innerText='Enter email + password';var f=GU().find(function(x){return x.email==e&&x.pass==p});if(!f)return msg.innerText='Wrong email or password.';localStorage.setItem('nfcu_cur',e);cur=f;openDash()}}
-function doLogout(){localStorage.removeItem('nfcu_cur');cur=null;showHome()}
-function saveCur(){var u=GU(),i=u.findIndex(function(x){return x.email==cur.email});if(i>=0)u[i]=cur;SU(u)}
-function openDash(){hideAll();document.getElementById('dash').classList.add('on');document.getElementById('dashName').innerText=cur.name.split(' ')[0];document.getElementById('dashEmail').innerText=cur.email;document.getElementById('acctNo').innerText=cur.acct;renderDash()}
-function renderDash(){document.getElementById('bal').innerText=fmt(cur.balance);document.getElementById('savBal').innerText=fmt(cur.savings);document.getElementById('loanLimit').innerText=fmt(250000+cur.balance*2);document.getElementById('cardNum').innerText=cur.card.number;document.getElementById('cardHolder').innerText=cur.name.toUpperCase();document.getElementById('goalAmt').innerText=fmt(cur.goal);document.getElementById('goalBar').style.width=Math.min(100,cur.goal/500000*100)+'%';document.getElementById('txList').innerHTML=cur.tx.slice().reverse().slice(0,8).map(function(t){return '<div class="tx"><div><b>'+t.label+'</b><div><small>'+t.date+'</small></div></div><b style="color:'+(t.amount>=0?'#008751':'#e11')+'">'+(t.amount>=0?'+':'')+'₦'+fmt(t.amount)+'</b></div>'}).join('')||'No transactions yet'}
-function toggleCvv(){var el=document.getElementById('cardCvv');el.innerText=el.innerText.indexOf('•')>-1?cur.card.cvv+' 👁️':'••• 👁️'}
-function openCard(){toast('Card: '+cur.card.number+' • Exp '+cur.card.exp+' • CVV tap to view')}
-function downloadStmt(){var txt='NIGERIA FEDERAL CREDIT UNION\nAccount: '+cur.acct+'\nName: '+cur.name+'\nBalance: ₦'+fmt(cur.balance)+'\n\n'+cur.tx.map(function(t){return t.date+' | '+t.label+' | ₦'+fmt(t.amount)}).join('\n');var b=new Blob([txt],{type:'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='NFCU-Statement-'+cur.acct+'.txt';a.click();toast('📄 Statement downloaded')}
-function openModal(kind){if(!cur)return showAuth('login');curModal=kind;var titles={transfer:'💸 Transfer to Any Nigerian Bank',airtime:'📱 Buy Airtime',bills:'🧾 Pay Bills — NEPA / DSTV / GOTV',savings:'💰 Save — 8% Interest',loan:'🏦 Apply for Loan — 2.5%',deposit:'➕ Deposit / Fund Account'};document.getElementById('modalTitle').innerText=titles[kind]||'NFCU';var body=document.getElementById('modalBody');if(kind=='transfer'){body.innerHTML='<label>Recipient Bank</label><select class="field" id="mBank"><option>GTBank</option><option>Access Bank</option><option>FirstBank</option><option>UBA</option><option>Zenith Bank</option><option>OPay</option><option>PalmPay</option><option>Moniepoint</option><option>KUDA</option><option>Union Bank</option></select><input class="field" id="mAcct" placeholder="Recipient Account Number (10 digits)"><input class="field" id="mName" placeholder="Recipient Name"><input class="field" id="mAmt" type="number" placeholder="Amount ₦ e.g. 5000"><input class="field" id="mNote" placeholder="Narration e.g. Rent"><button class="btn btn-g btn-w" onclick="doTransfer()">Send ₦ Now →</button><p style="font-size:12px;color:#666;text-align:center">Fee: ₦0 • Instant • NDIC Insured</p>'}else if(kind=='airtime'){body.innerHTML='<select class="field" id="mNet"><option>MTN</option><option>Glo</option><option>Airtel</option><option>9mobile</option></select><input class="field" id="mPhone" placeholder="Phone 0803..." value="'+(cur.phone||'')+'"><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-o" onclick="setAmtVal(100)">₦100</button><button class="btn btn-o" onclick="setAmtVal(500)">₦500</button><button class="btn btn-o" onclick="setAmtVal(1000)">₦1,000</button></div><input class="field" id="mAmt" type="number" placeholder="Amount ₦"><button class="btn btn-g btn-w" onclick="doAirtime()">Buy Airtime →</button>'}else if(kind=='bills'){body.innerHTML='<select class="field" id="mBill"><option>IKEDC / NEPA — Electricity</option><option>DSTV Subscription</option><option>GOTV Subscription</option><option>Startimes</option><option>Water Bill — Lagos Water</option></select><input class="field" id="mAcct" placeholder="Meter / Smart Card Number"><input class="field" id="mAmt" type="number" placeholder="Amount ₦"><button class="btn btn-g btn-w" onclick="doBill()">Pay Bill →</button>'}else if(kind=='savings'){body.innerHTML='<p>Save to your 8% savings. Interest paid daily.</p><input class="field" id="mAmt" type="number" placeholder="Amount ₦ e.g. 10000"><button class="btn btn-g btn-w" onclick="doSave()">Save Now 💰</button><button class="btn btn-o btn-w" style="margin-top:8px" onclick="doWithdrawSave()">Withdraw from Savings</button>'}else if(kind=='loan'){body.innerHTML='<p>Your limit: <b>₦'+fmt(250000+cur.balance*2)+'</b> • Interest 2.5% monthly • Repay in 3 months</p><select class="field" id="mLoanType"><option>Salary Loan</option><option>Business Loan</option><option>Emergency Loan</option><option>School Fees Loan</option></select><input class="field" id="mAmt" type="number" placeholder="Loan Amount ₦"><button class="btn btn-g btn-w" onclick="doLoan()">Apply for Loan →</button>'}else if(kind=='deposit'){body.innerHTML='<p>Fund via transfer to your NFCU account:</p><div style="background:#f4f7f4;padding:12px;border-radius:12px"><b>NFCU • '+cur.acct+'</b><br>'+cur.name+'<br>Bank: Nigeria Federal Credit Union</div><p style="font-size:13px">Or simulate deposit for demo:</p><input class="field" id="mAmt" type="number" placeholder="Amount ₦ e.g. 20000"><button class="btn btn-g btn-w" onclick="doDeposit()">Simulate Deposit →</button>'}
-document.getElementById('modal').classList.add('on')}
-function setAmtVal(v){document.getElementById('mAmt').value=v}
-function closeModal(){document.getElementById('modal').classList.remove('on')}
-function needAmt(){var v=parseFloat(document.getElementById('mAmt').value);if(!v||v<=0){toast('Enter amount');return 0}return v}
-function doTransfer(){var a=needAmt();if(!a)return;var bank=document.getElementById('mBank').value,acct=document.getElementById('mAcct').value||'—',name=document.getElementById('mName').value||'Recipient';if(a>cur.balance)return toast('Insufficient balance');cur.balance-=a;cur.tx.push({label:'Transfer to '+name+' • '+bank+' '+acct,amount:-a,date:new Date().toLocaleString()});saveCur();renderDash();closeModal();toast('✅ Sent ₦'+fmt(a)+' to '+name)}
-function doAirtime(){var a=needAmt();if(!a)return;if(a>cur.balance)return toast('Insufficient');cur.balance-=a;cur.tx.push({label:'Airtime • '+document.getElementById('mNet').value+' '+(document.getElementById('mPhone').value||''),amount:-a,date:new Date().toLocaleString()});saveCur();renderDash();closeModal();toast('✅ Airtime ₦'+fmt(a)+' sent')}
-function doBill(){var a=needAmt();if(!a)return;if(a>cur.balance)return toast('Insufficient');cur.balance-=a;cur.tx.push({label:'Bill Payment • '+document.getElementById('mBill').value,amount:-a,date:new Date().toLocaleString()});saveCur();renderDash();closeModal();toast('✅ Bill paid')}
-function doSave(){var a=needAmt();if(!a)return;if(a>cur.balance)return toast('Insufficient');cur.balance-=a;cur.savings+=a;cur.goal+=a;cur.tx.push({label:'Savings Deposit — 8% Interest',amount:-a,date:new Date().toLocaleString()});saveCur();renderDash();closeModal();toast('💰 Saved ₦'+fmt(a))}
-function doWithdrawSave(){var a=needAmt();if(!a)return;if(a>cur.savings)return toast('Not enough in savings');cur.savings-=a;cur.balance+=a;cur.tx.push({label:'Savings Withdrawal',amount:a,date:new Date().toLocaleString()});saveCur();renderDash();closeModal();toast('✅ Withdrawn to balance')}
-function doLoan(){var a=needAmt();if(!a)return;var lim=250000+cur.balance*2;if(a>lim)return toast('Exceeds your limit ₦'+fmt(lim));cur.balance+=a;cur.loan+=a;cur.tx.push({label:'Loan Approved • '+document.getElementById('mLoanType').value+' (2.5%)',amount:a,date:new Date().toLocaleString()});saveCur();renderDash();closeModal();toast('🏦 Loan ₦'+fmt(a)+' approved!')}
-function doDeposit(){var a=needAmt();if(!a)return;cur.balance+=a;cur.tx.push({label:'Deposit — Bank Transfer',amount:a,date:new Date().toLocaleString()});saveCur();renderDash();closeModal();toast('✅ Deposited ₦'+fmt(a))}
-window.onload=function(){if(isAdminRoute()){hideAll();document.getElementById('adminBox').classList.add('on');return}var e=localStorage.getItem('nfcu_cur');if(e){var f=GU().find(function(x){return x.email==e});if(f){cur=f;openDash()}}}
-</script></body></html>
+var C = { BONUS: 1000, ADMIN_EMAIL: "admin@nigeriafcu.ng", ADMIN_PASS: "admin123" };
+var cur = null, mode = 'signup', curModal = '';
+
+function fmt(n) {
+  return Number(n || 0).toLocaleString('en-NG', { minimumFractionDigits: 2 });
+}
+
+function toast(m) {
+  var t = document.getElementById('toast');
+  t.innerText = m;
+  t.style.display = 'block';
+  setTimeout(function () { t.style.display = 'none'; }, 3500);
+}
+
+function GU() {
+  try { return JSON.parse(localStorage.getItem('nfcu_u') || '[]'); }
+  catch (e) { return []; }
+}
+function SU(u) { localStorage.setItem('nfcu_u', JSON.stringify(u)); }
+
+function hideAll() {
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('authBox').classList.remove('on');
+  document.getElementById('adminBox').classList.remove('on');
+  document.getElementById('dash').classList.remove('on');
+  document.getElementById('adminDash').classList.remove('on');
+}
+
+function showHome() {
+  hideAll();
+  document.getElementById('home').style.display = 'block';
+}
+
+function showAuth(m) {
+  mode = m;
+  hideAll();
+  var b = document.getElementById('authBox');
+  b.classList.add('on');
+  document.getElementById('authTitle').innerText = m == 'signup' ? 'Open NFCU Account' : 'Welcome Back to NFCU';
+  document.getElementById('authSwitchText').innerText = m == 'signup' ? 'Already have account?' : 'New here?';
+  document.getElementById('auName').style.display = m == 'signup' ? 'block' : 'none';
+  document.getElementById('auPhone').style.display = m == 'signup' ? 'block' : 'none';
+  document.getElementById('auState').style.display = m == 'signup' ? 'block' : 'none';
+}
+
+function toggleAuth(e) {
+  e.preventDefault();
+  showAuth(mode == 'signup' ? 'login' : 'signup');
+}
+
+function isAdminRoute() {
+  var s = location.search.toLowerCase() + location.hash.toLowerCase() + location.pathname.toLowerCase();
+  return s.indexOf('admin') > -1;
+}
+
+function doAdmin() {
+  var e = document.getElementById('adEmail').value.trim().toLowerCase();
+  var p = document.getElementById('adPass').value;
+  if (e == C.ADMIN_EMAIL && p == C.ADMIN_PASS) {
+    hideAll();
+    document.getElementById('adminDash').classList.add('on');
+    renderAdmin();
+  } else {
+    document.getElementById('adMsg').innerText = 'Wrong admin';
+  }
+}
+
+function adminOut() { showHome(); }
+
+function renderAdmin() {
+  var u = GU();
+  document.getElementById('adminUsers').innerHTML = u.map(function (x) {
+    return '<div class="tx"><div><b>' + x.name + '</b><br><small>' + x.email + ' • ' + x.acct + ' • ' + x.state + '</small></div><b>₦' + fmt(x.balance) + '</b></div>';
+  }).join('') || '<p style="color:var(--muted);padding:12px 0">No members yet</p>';
+}
+
+function doAuth() {
+  var n = document.getElementById('auName').value.trim();
+  var e = document.getElementById('auEmail').value.trim().toLowerCase();
+  var ph = document.getElementById('auPhone').value.trim();
+  var st = document.getElementById('auState').value.trim() || 'Lagos';
+  var p = document.getElementById('auPass').value;
+  var msg = document.getElementById('authMsg');
+
+  if (mode == 'signup') {
+    if (!n) return msg.innerText = 'Enter full name';
+    if (!e || e.indexOf('@') < 0) return msg.innerText = 'Enter valid email';
+    if (!p || p.length < 6) return msg.innerText = 'Password 6+ chars';
+    var u = GU();
+    if (u.find(function (x) { return x.email == e; })) return msg.innerText = 'Email exists. Login.';
+    var acct = '20' + Math.floor(10000000 + Math.random() * 89999999);
+    var cardNum = '5061 ' + Math.floor(1000 + Math.random() * 8999) + ' ' + Math.floor(1000 + Math.random() * 8999) + ' ' + Math.floor(1000 + Math.random() * 8999);
+    var nu = {
+      name: n, email: e, phone: ph, state: st, pass: p, acct: acct,
+      balance: C.BONUS, savings: 0, loan: 0,
+      card: { number: cardNum, exp: '12/29', cvv: String(Math.floor(100 + Math.random() * 899)) },
+      tx: [{ label: '🎉 NFCU Welcome Bonus — Account Opening', amount: C.BONUS, date: new Date().toLocaleString() }],
+      goal: 0
+    };
+    u.push(nu);
+    SU(u);
+    localStorage.setItem('nfcu_cur', e);
+    cur = nu;
+    openDash();
+    toast('🎉 Welcome! ₦1,000 bonus added');
+  } else {
+    if (!e || !p) return msg.innerText = 'Enter email + password';
+    var f = GU().find(function (x) { return x.email == e && x.pass == p; });
+    if (!f) return msg.innerText = 'Wrong email or password.';
+    localStorage.setItem('nfcu_cur', e);
+    cur = f;
+    openDash();
+  }
+}
+
+function doLogout() {
+  localStorage.removeItem('nfcu_cur');
+  cur = null;
+  showHome();
+}
+
+function saveCur() {
+  var u = GU();
+  var i = u.findIndex(function (x) { return x.email == cur.email; });
+  if (i >= 0) u[i] = cur;
+  SU(u);
+}
+
+function openDash() {
+  hideAll();
+  document.getElementById('dash').classList.add('on');
+  document.getElementById('dashName').innerText = cur.name.split(' ')[0];
+  document.getElementById('dashEmail').innerText = cur.email;
+  document.getElementById('acctNo').innerText = cur.acct;
+  renderDash();
+}
+
+function renderDash() {
+  document.getElementById('bal').innerText = fmt(cur.balance);
+  document.getElementById('savBal').innerText = fmt(cur.savings);
+  document.getElementById('loanLimit').innerText = fmt(250000 + cur.balance * 2);
+  document.getElementById('cardNum').innerText = cur.card.number;
+  document.getElementById('cardHolder').innerText = cur.name.toUpperCase();
+  document.getElementById('goalAmt').innerText = fmt(cur.goal);
+  document.getElementById('goalBar').style.width = Math.min(100, cur.goal / 500000 * 100) + '%';
+  document.getElementById('txList').innerHTML = cur.tx.slice().reverse().slice(0, 8).map(function (t) {
+    return '<div class="tx"><div><b>' + t.label + '</b><div><small>' + t.date + '</small></div></div><b style="color:' + (t.amount >= 0 ? '#008751' : '#e11') + '">' + (t.amount >= 0 ? '+' : '') + '₦' + fmt(t.amount) + '</b></div>';
+  }).join('') || '<p style="color:var(--muted);padding:12px 0">No transactions yet</p>';
+}
+
+function toggleCvv() {
+  var el = document.getElementById('cardCvv');
+  el.innerText = el.innerText.indexOf('•') > -1 ? cur.card.cvv + ' 👁️' : '••• 👁️';
+}
+
+function openCard() {
+  toast('Card: ' + cur.card.number + ' • Exp ' + cur.card.exp + ' • CVV tap to view');
+}
+
+function downloadStmt() {
+  var txt = 'NIGERIA FEDERAL CREDIT UNION\nAccount: ' + cur.acct + '\nName: ' + cur.name + '\nBalance: ₦' + fmt(cur.balance) + '\n\n' + cur.tx.map(function (t) {
+    return t.date + ' | ' + t.label + ' | ₦' + fmt(t.amount);
+  }).join('\n');
+  var b = new Blob([txt], { type: 'text/plain' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(b);
+  a.download = 'NFCU-Statement-' + cur.acct + '.txt';
+  a.click();
+  toast('📄 Statement downloaded');
+}
+
+function openModal(kind) {
+  if (!cur) return showAuth('login');
+  curModal = kind;
+  var titles = {
+    transfer: '💸 Transfer to Any Nigerian Bank',
+    airtime: '📱 Buy Airtime',
+    bills: '🧾 Pay Bills — NEPA / DSTV / GOTV',
+    savings: '💰 Save — 8% Interest',
+    loan: '🏦 Apply for Loan — 2.5%',
+    deposit: '➕ Deposit / Fund Account'
+  };
+  document.getElementById('modalTitle').innerText = titles[kind] || 'NFCU';
+  var body = document.getElementById('modalBody');
+
+  if (kind == 'transfer') {
+    body.innerHTML = '<label>Recipient Bank</label><select class="field" id="mBank"><option>GTBank</option><option>Access Bank</option><option>FirstBank</option><option>UBA</option><option>Zenith Bank</option><option>OPay</option><option>PalmPay</option><option>Moniepoint</option><option>KUDA</option><option>Union Bank</option></select><input class="field" id="mAcct" placeholder="Recipient Account Number (10 digits)"><input class="field" id="mName" placeholder="Recipient Name"><input class="field" id="mAmt" type="number" placeholder="Amount ₦ e.g. 5000"><input class="field" id="mNote" placeholder="Narration e.g. Rent"><button class="btn btn-g btn-w" style="margin-top:8px" onclick="doTransfer()">Send ₦ Now →</button><p style="font-size:12px;color:var(--muted);text-align:center;margin-top:10px">Fee: ₦0 • Instant • NDIC Insured</p>';
+  } else if (kind == 'airtime') {
+    body.innerHTML = '<select class="field" id="mNet"><option>MTN</option><option>Glo</option><option>Airtel</option><option>9mobile</option></select><input class="field" id="mPhone" placeholder="Phone 0803..." value="' + (cur.phone || '') + '"><div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><button class="btn btn-o" onclick="setAmtVal(100)">₦100</button><button class="btn btn-o" onclick="setAmtVal(500)">₦500</button><button class="btn btn-o" onclick="setAmtVal(1000)">₦1,000</button></div><input class="field" id="mAmt" type="number" placeholder="Amount ₦"><button class="btn btn-g btn-w" style="margin-top:8px" onclick="doAirtime()">Buy Airtime →</button>';
+  } else if (kind == 'bills') {
+    body.innerHTML = '<select class="field" id="mBill"><option>IKEDC / NEPA — Electricity</option><option>DSTV Subscription</option><option>GOTV Subscription</option><option>Startimes</option><option>Water Bill — Lagos Water</option></select><input class="field" id="mAcct" placeholder="Meter / Smart Card Number"><input class="field" id="mAmt" type="number" placeholder="Amount ₦"><button class="btn btn-g btn-w" style="margin-top:8px" onclick="doBill()">Pay Bill →</button>';
+  } else if (kind == 'savings') {
+    body.innerHTML = '<p style="color:var(--muted);margin-bottom:10px">Save to your 8% savings. Interest paid daily.</p><input class="field" id="mAmt" type="number" placeholder="Amount ₦ e.g. 10000"><button class="btn btn-g btn-w" style="margin-top:8px" onclick="doSave()">Save Now 💰</button><button class="btn btn-o btn-w" style="margin-top:10px" onclick="doWithdrawSave()">Withdraw from Savings</button>';
+  } else if (kind == 'loan') {
+    body.innerHTML = '<p style="color:var(--muted);margin-bottom:10px">Your limit: <b>₦' + fmt(250000 + cur.balance * 2) + '</b> • Interest 2.5% monthly • Repay in 3 months</p><select class="field" id="mLoanType"><option>Salary Loan</option><option>Business Loan</option><option>Emergency Loan</option><option>School Fees Loan</option></select><input class="field" id="mAmt" type="number" placeholder="Loan Amount ₦"><button class="btn btn-g btn-w" style="margin-top:8px" onclick="doLoan()">Apply for Loan →</button>';
+  } else if (kind == 'deposit') {
+    body.innerHTML = '<p style="color:var(--muted);margin-bottom:10px">Fund via transfer to your NFCU account:</p><div style="background:linear-gradient(135deg,#f0faf4,#e8f5ee);padding:14px;border-radius:14px;border:1px solid rgba(0,135,81,0.12)"><b>NFCU • ' + cur.acct + '</b><br>' + cur.name + '<br>Bank: Nigeria Federal Credit Union</div><p style="font-size:13px;margin:12px 0 6px;color:var(--muted)">Or simulate deposit for demo:</p><input class="field" id="mAmt" type="number" placeholder="Amount ₦ e.g. 20000"><button class="btn btn-g btn-w" style="margin-top:8px" onclick="doDeposit()">Simulate Deposit →</button>';
+  }
+  document.getElementById('modal').classList.add('on');
+}
+
+function setAmtVal(v) { document.getElementById('mAmt').value = v; }
+function closeModal() { document.getElementById('modal').classList.remove('on'); }
+
+function needAmt() {
+  var v = parseFloat(document.getElementById('mAmt').value);
+  if (!v || v <= 0) { toast('Enter amount'); return 0; }
+  return v;
+}
+
+function doTransfer() {
+  var a = needAmt(); if (!a) return;
+  var bank = document.getElementById('mBank').value;
+  var acct = document.getElementById('mAcct').value || '—';
+  var name = document.getElementById('mName').value || 'Recipient';
+  if (a > cur.balance) return toast('Insufficient balance');
+  cur.balance -= a;
+  cur.tx.push({ label: 'Transfer to ' + name + ' • ' + bank + ' ' + acct, amount: -a, date: new Date().toLocaleString() });
+  saveCur(); renderDash(); closeModal();
+  toast('✅ Sent ₦' + fmt(a) + ' to ' + name);
+}
+
+function doAirtime() {
+  var a = needAmt(); if (!a) return;
+  if (a > cur.balance) return toast('Insufficient');
+  cur.balance -= a;
+  cur.tx.push({ label: 'Airtime • ' + document.getElementById('mNet').value + ' ' + (document.getElementById('mPhone').value || ''), amount: -a, date: new Date().toLocaleString() });
+  saveCur(); renderDash(); closeModal();
+  toast('✅ Airtime ₦' + fmt(a) + ' sent');
+}
+
+function doBill() {
+  var a = needAmt(); if (!a) return;
+  if (a > cur.balance) return toast('Insufficient');
+  cur.balance -= a;
+  cur.tx.push({ label: 'Bill Payment • ' + document.getElementById('mBill').value, amount: -a, date: new Date().toLocaleString() });
+  saveCur(); renderDash(); closeModal();
+  toast('✅ Bill paid');
+}
+
+function doSave() {
+  var a = needAmt(); if (!a) return;
+  if (a > cur.balance) return toast('Insufficient');
+  cur.balance -= a;
+  cur.savings += a;
+  cur.goal += a;
+  cur.tx.push({ label: 'Savings Deposit — 8% Interest', amount: -a, date: new Date().toLocaleString() });
+  saveCur(); renderDash(); closeModal();
+  toast('💰 Saved ₦' + fmt(a));
+}
+
+function doWithdrawSave() {
+  var a = needAmt(); if (!a) return;
+  if (a > cur.savings) return toast('Not enough in savings');
+  cur.savings -= a;
+  cur.balance += a;
+  cur.tx.push({ label: 'Savings Withdrawal', amount: a, date: new Date().toLocaleString() });
+  saveCur(); renderDash(); closeModal();
+  toast('✅ Withdrawn to balance');
+}
+
+function doLoan() {
+  var a = needAmt(); if (!a) return;
+  var lim = 250000 + cur.balance * 2;
+  if (a > lim) return toast('Exceeds your limit ₦' + fmt(lim));
+  cur.balance += a;
+  cur.loan += a;
+  cur.tx.push({ label: 'Loan Approved • ' + document.getElementById('mLoanType').value + ' (2.5%)', amount: a, date: new Date().toLocaleString() });
+  saveCur(); renderDash(); closeModal();
+  toast('🏦 Loan ₦' + fmt(a) + ' approved!');
+}
+
+function doDeposit() {
+  var a = needAmt(); if (!a) return;
+  cur.balance += a;
+  cur.tx.push({ label: 'Deposit — Bank Transfer', amount: a, date: new Date().toLocaleString() });
+  saveCur(); renderDash(); closeModal();
+  toast('✅ Deposited ₦' + fmt(a));
+}
+
+window.onload = function () {
+  if (isAdminRoute()) {
+    hideAll();
+    document.getElementById('adminBox').classList.add('on');
+    return;
+  }
+  var e = localStorage.getItem('nfcu_cur');
+  if (e) {
+    var f = GU().find(function (x) { return x.email == e; });
+    if (f) { cur = f; openDash(); }
+  }
+};
+</script>
+</body>
+</html>
